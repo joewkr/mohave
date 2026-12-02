@@ -12,7 +12,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-26.04]
         cabal: ["3.14.1.0"]
         ghc:
           - "9.2.8"
@@ -23,7 +23,7 @@ jobs:
           - "9.12.4"
         include:
           - ghc: "9.12.4"
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
 
     steps:
     - uses: actions/checkout@v6
@@ -39,17 +39,17 @@ jobs:
     - name: Dependencies
       run: |
         sudo apt update
-        sudo apt install libhdf4-alt-dev libnetcdf-dev netcdf-bin
+        sudo apt install binutils-gold libhdf4-dev libnetcdf-dev netcdf-bin
         echo "PKG_CONFIG_PATH=${GITHUB_WORKSPACE}:${PKG_CONFIG_PATH}" >> $GITHUB_ENV
-        echo 'libdir=/usr/lib/'                                                       >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'includedir=/usr/include/hdf/'                                           >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'ccompiler=/usr/bin/cc'                                                  >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'Name: hdf'                                                              >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'Description: HDF Library for C'                                         >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'URL: https://www.hdfgroup.org/solutions/hdf4/'                          >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'Version: 4.2.13'                                                        >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'Libs: -L${libdir} -lmfhdfalt -ldfalt -Wl,-rpath,${libdir} -lz -ldl -lm' >> ${GITHUB_WORKSPACE}/hdf.pc
-        echo 'Cflags: -I${includedir}'                                                >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'libdir=/usr/lib/'                                                 >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'includedir=/usr/include/hdf/'                                     >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'ccompiler=/usr/bin/cc'                                            >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'Name: hdf'                                                        >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'Description: HDF Library for C'                                   >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'URL: https://www.hdfgroup.org/solutions/hdf4/'                    >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'Version: 4.3.1'                                                   >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'Libs: -L${libdir} -lmfhdf -ldf -Wl,-rpath,${libdir} -lz -ldl -lm' >> ${GITHUB_WORKSPACE}/hdf.pc
+        echo 'Cflags: -I${includedir}'                                          >> ${GITHUB_WORKSPACE}/hdf.pc
 
     - name: Configure & Freeze
       run: |
