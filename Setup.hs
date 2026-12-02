@@ -30,8 +30,8 @@ getMMP version = (read major, read minor, read path)
         (major, minorPath) = span (/= '.') version
         (minor, couldBePath) = if null minorPath
             then ("0", "")
-            else span (/= '.') (tail minorPath)
-        path = if null couldBePath then "0" else (fst . span (/= '.') $ tail couldBePath)
+            else span (/= '.') (drop 1 minorPath)
+        path = if null couldBePath then "0" else (fst . span (/= '.') $ drop 1 couldBePath)
 
 combineMMP :: (Int, Int, Int) -> Int
 combineMMP (major, minor, path) = major*255^2 + minor*255 + path
