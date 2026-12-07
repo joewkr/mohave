@@ -1,4 +1,4 @@
-cabal-version:       3.0
+cabal-version:       3.14
 name:                mohave
 version:             1.0.0.0
 -- synopsis:
@@ -9,12 +9,13 @@ author:              Yurii Batrak
 maintainer:
 -- copyright:
 category:            Science
-build-type:          Custom
+build-type:          Hooks
 -- extra-source-files:  ChangeLog.md
 
 custom-setup
   setup-depends:       base
-                     , Cabal
+                     , Cabal >= 3.14
+                     , Cabal-hooks >= 3.14
 
 library
   exposed-modules:     Data.Format.HDF.LowLevel
